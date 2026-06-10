@@ -43,33 +43,3 @@ The second you start reaching for SEO optimization, search bars, tag sorting, an
 3. Open `http://localhost:8000`
 
 That's it. Edit a `.md` file, refresh the browser, see the change.
-
-## Configuration
-
-`config.json` supports:
-
-| Key | Description | Default |
-| - | - | - |
-| `theme` | CSS theme from [simov/markdown-themes](https://github.com/simov/markdown-themes) | `github` |
-| `width` | Max-width of content container | `800px` |
-| `hljs_theme` | Code syntax highlighting theme from [highlight.js](https://highlightjs.org) | `github` |
-| `compiler_options` | Options passed to `marked.parse()` | `{}` |
-| `print.page_numbers` | Show page numbers when printing / saving as PDF | `false` |
-| `print.page_number_position` | Position of page number: `bottom-right`, `bottom-center`, `bottom-left`, `top-right`, `top-center`, `top-left` | `bottom-right` |
-| `print.page_number_format` | Format string for page number. Use `{page-number}` and `{total-pages}` as placeholders | `{page-number}` |
-| `print.margin` | Object: `{ top, right, bottom, left }` — page margins for print and on-screen padding when page borders are enabled. Non-zero margins required to reserve space for page numbers (defaults to `0` when not set). | (not set) |
-| `print.page_borders` | Object: `{ enabled, width, color, style }` — draw a repeating border on each printed page. Uses `position: fixed` which repeats on every page in both Chromium and Firefox. | (not set) |
-
-> **Note:** Page numbering uses CSS Paged Media (`@page` margin boxes), which is supported in Chromium-based browsers (Chrome, Edge) but not in Firefox. Firefox users can use the built-in "Headers & footers" option in the print dialog instead.
->
-> **Note:** Page borders use `position: fixed` which repeats on each printed page. This works in both Chromium and Firefox, unlike page numbering.
-
-### Available markdown themes
-
-`foghorn`, `ghostwriter`, `github`, `github-dark`, `godspeed`, `markdown`, `markdown-alt`, `markdown5`–`markdown9`, `markedapp-byword`, `new-modern`, `radar`, `screen`, `solarized-dark`, `solarized-light`, `torpedo`, `vostok`
-
-### Available code highlight themes
-
-`atom-one-dark`, `atom-one-light`, `github`, `github-dark`, `github-dark-dimmed`, `monokai`, `monokai-sublime`, `night-owl`, `nord`, `stackoverflow-dark`, `stackoverflow-light`, `tokyo-night-dark`, `vs`, `vs2015`, `xcode`
-
-A full list of available highlight.js themes can be found at [https://github.com/highlightjs/highlight.js/tree/main/src/styles](https://github.com/highlightjs/highlight.js/tree/main/src/styles).
