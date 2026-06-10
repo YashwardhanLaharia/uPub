@@ -66,4 +66,4 @@ That's it. Edit a `.md` file, refresh the browser, see the change.
 
 `atom-one-dark`, `atom-one-light`, `github`, `github-dark`, `github-dark-dimmed`, `monokai`, `monokai-sublime`, `night-owl`, `nord`, `stackoverflow-dark`, `stackoverflow-light`, `tokyo-night-dark`, `vs`, `vs2015`, `xcode`
 
-A full list of available highlight.js themes can be found [here](https://github.com/highlightjs/highlight.js/tree/main/src/styles).
+A full list of available highlight.js themes can be found at [https://github.com/highlightjs/highlight.js/tree/main/src/styles](https://github.com/highlightjs/highlight.js/tree/main/src/styles).
