@@ -5,7 +5,7 @@
 ## Quick Reference
 
 | Key | Type | Default |
-|---|---|---|
+| - | - | - |
 | `theme` | `string` | `"github"` |
 | `width` | `string` | `"800px"` |
 | `hljs_theme` | `string` | `"github"` |
@@ -23,7 +23,7 @@
 Controls the overall Markdown body styling pulled from [simov/markdown-themes](https://github.com/simov/markdown-themes).
 
 | | |
-|---|---|
+| - | - |
 | **Type** | `string` |
 | **Default** | `"github"` |
 | **Example** | `"solarized-light"` |
@@ -35,7 +35,7 @@ Controls the overall Markdown body styling pulled from [simov/markdown-themes](h
 Sets the max-width of the content container via the `--upub-width` CSS variable.
 
 | | |
-|---|---|
+| - | - |
 | **Type** | `string` |
 | **Default** | `"800px"` |
 | **Example** | `"100%"`, `"960px"`, `"60rem"` |
@@ -47,7 +47,7 @@ Any valid CSS max-width value is accepted.
 Controls syntax highlighting for code blocks via [highlight.js](https://highlightjs.org).
 
 | | |
-|---|---|
+| - | - |
 | **Type** | `string` |
 | **Default** | `"github"` |
 | **Example** | `"monokai"` |
@@ -65,7 +65,7 @@ A full list is available at [highlight.js styles](https://github.com/highlightjs
 Passed directly to `marked.parse()`. Use this to configure Markdown parsing behavior.
 
 | | |
-|---|---|
+| - | - |
 | **Type** | `object` |
 | **Default** | `{}` |
 | **Example** | `{ "gfm": true, "breaks": false }` |
@@ -81,7 +81,7 @@ These keys only take effect when the user prints or saves to PDF. Options are gr
 Show page numbers when printing.
 
 | | |
-|---|---|
+| - | - |
 | **Type** | `boolean` |
 | **Default** | `false` |
 | **Example** | `true` |
@@ -93,7 +93,7 @@ Uses CSS Paged Media (`@page` margin boxes), supported in Chromium-based browser
 Position of the page number on the printed page.
 
 | | |
-|---|---|
+| - | - |
 | **Type** | `string` |
 | **Default** | `"bottom-right"` |
 | **Example** | `"bottom-center"` |
@@ -107,7 +107,7 @@ Accepted values:
 Format string for page numbers. Use tokens as placeholders.
 
 | | |
-|---|---|
+| - | - |
 | **Type** | `string` |
 | **Default** | `"{page-number}"` |
 | **Example** | `"Page {page-number} of {total-pages}"` |
@@ -115,7 +115,7 @@ Format string for page numbers. Use tokens as placeholders.
 Available tokens:
 
 | Token | Renders to |
-|---|---|
+| - | - |
 | `{page-number}` | The current page number |
 | `{total-pages}` | The total number of pages |
 
@@ -124,7 +124,7 @@ Available tokens:
 Page margins for print output. When `print.page_borders` is enabled, these margins also apply as on-screen padding.
 
 | | |
-|---|---|
+| - | - |
 | **Type** | `object { top, right, bottom, left }` |
 | **Default** | not set (each side defaults to `"0"`) |
 | **Example** | `{ "top": "24pt", "right": "24pt", "bottom": "24pt", "left": "24pt" }` |
@@ -138,7 +138,7 @@ Previously `margin` accepted a single string value. For backward compatibility, 
 Draw a fixed border around each printed page.
 
 | | |
-|---|---|
+| - | - |
 | **Type** | `object` |
 | **Default** | not set |
 | **Example** | `{ "enabled": true, "width": "1pt", "color": "#333", "style": "solid" }` |
@@ -146,7 +146,7 @@ Draw a fixed border around each printed page.
 Sub-keys:
 
 | Key | Type | Default | Description |
-|---|---|---|---|
+| - | - | - | - |
 | `enabled` | `boolean` | — | Activates the border |
 | `width` | `string` | `"1pt"` | Border width |
 | `color` | `string` | `"#333"` | Border color |
