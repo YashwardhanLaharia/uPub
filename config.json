@@ -1,4 +1,5 @@
 {
   "theme": "screen",
-  "width": "850px"
+  "width": "850px",
+  "hljs_theme": "github-dark"
 }
