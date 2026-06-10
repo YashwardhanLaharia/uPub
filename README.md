@@ -56,6 +56,7 @@ That's it. Edit a `.md` file, refresh the browser, see the change.
 | `compiler_options` | Options passed to `marked.parse()` | `{}` |
 | `print.page_numbers` | Show page numbers when printing / saving as PDF | `false` |
 | `print.page_number_position` | Position of page number: `bottom-right`, `bottom-center`, `bottom-left`, `top-right`, `top-center`, `top-left` | `bottom-right` |
+| `print.page_number_format` | Format string for page number. Use `{page-number}` and `{total-pages}` as placeholders | `{page-number}` |
 
 ### Available markdown themes
 

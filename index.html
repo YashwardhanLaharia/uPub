@@ -19,7 +19,7 @@
     <div id="upub-container">Loading content...</div>
 
     <script>
-        const DEFAULT_CONFIG = { theme: "github", width: "800px", hljs_theme: "github", compiler_options: {}, print: { page_numbers: false, page_number_position: "bottom-right" } };
+        const DEFAULT_CONFIG = { theme: "github", width: "800px", hljs_theme: "github", compiler_options: {}, print: { page_numbers: false, page_number_position: "bottom-center", page_number_format: "{page-number}" } };
 
         async function renderPage() {
             const container = document.getElementById('upub-container');
@@ -51,8 +51,39 @@
                 if (config.print?.page_numbers) {
                     const validPositions = ["bottom-right","bottom-center","bottom-left","top-right","top-center","top-left"];
                     let pos = validPositions.includes(config.print?.page_number_position) ? config.print.page_number_position : "bottom-right";
+                    const pageNumSize = "10pt";
+                    const marginInset = "18pt";
+                    let pageMargin = pos.startsWith("top") ? marginInset + " 0 0 0" : "0 0 " + marginInset + " 0";
+
+                    const formatStr = config.print?.page_number_format || "{page-number}";
+                    const contentParts = [];
+                    let remaining = formatStr.replace(/"/g, '\\"');
+                    const tokenMap = [
+                        ["{page-number}", "counter(page)"],
+                        ["{total-pages}", "counter(pages)"]
+                    ];
+                    while (remaining.length > 0) {
+                        let earliest = { pos: -1, token: "", replacement: "", len: 0 };
+                        for (const [token, replacement] of tokenMap) {
+                            const idx = remaining.indexOf(token);
+                            if (idx !== -1 && (earliest.pos === -1 || idx < earliest.pos)) {
+                                earliest = { pos: idx, token, replacement, len: token.length };
+                            }
+                        }
+                        if (earliest.pos === -1) {
+                            contentParts.push('"' + remaining + '"');
+                            break;
+                        }
+                        if (earliest.pos > 0) {
+                            contentParts.push('"' + remaining.substring(0, earliest.pos) + '"');
+                        }
+                        contentParts.push(earliest.replacement);
+                        remaining = remaining.substring(earliest.pos + earliest.len);
+                    }
+                    const contentCSS = contentParts.join(" ");
+
                     const printStyle = document.createElement('style');
-                    printStyle.textContent = `@media print {\n    @page { margin: 0; @${pos} { content: counter(page); font-size: 10pt; font-family: sans-serif; } }\n    body { padding: 0; }\n    #upub-container { max-width: 100%; padding-bottom: 20pt; }\n}`;
+                    printStyle.textContent = `@media print {\n    @page { margin: ${pageMargin}; @${pos} { content: ${contentCSS}; font-size: ${pageNumSize}; font-family: sans-serif; } }\n    body { padding: 0; }\n    #upub-container { max-width: 100%; }\n}`;
                     document.head.appendChild(printStyle);
                 }
 
