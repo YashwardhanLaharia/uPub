@@ -57,7 +57,7 @@
                     const validPositions = ["bottom-right","bottom-center","bottom-left","top-right","top-center","top-left"];
                     let pos = validPositions.includes(config.print?.page_number_position) ? config.print.page_number_position : "bottom-right";
                     const pageNumSize = "10pt";
-                    const marginInset = "18pt";
+                    const marginInset = config.print?.margin ?? "18pt";
                     const mParts = ["0", "0", "0", "0"];
                     if (pos.startsWith("top")) mParts[0] = marginInset;
                     if (pos.startsWith("bottom")) mParts[2] = marginInset;

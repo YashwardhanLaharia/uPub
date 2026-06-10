@@ -1,10 +1,11 @@
 {
-  "theme": "foghorn",
+  "theme": "solarized-light",
   "width": "100%",
   "hljs_theme": "github-dark",
   "print": {
     "page_numbers": true,
     "page_number_position": "bottom-center",
-    "page_number_format": "{page-number} of {total-pages}"
+    "page_number_format": "{page-number} of {total-pages}",
+    "margin": "24pt"
   }
 }
