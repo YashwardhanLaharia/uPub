@@ -66,7 +66,7 @@
 
                     const formatStr = config.print?.page_number_format ?? "{page-number}";
                     const contentParts = [];
-                    let remaining = formatStr.replace(/"/g, '\\"');
+                    let remaining = formatStr.replace(/\\/g, '\\\\').replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/"/g, '\\"');
                     const tokenMap = [
                         ["{page-number}", "counter(page)"],
                         ["{total-pages}", "counter(pages)"]
