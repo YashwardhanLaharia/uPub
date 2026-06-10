@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>µPub Loading...</title>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/highlight.min.js"></script>
     <style>
         /* Essential layout properties before theme payload loads */
         body { margin: 0; padding: 2rem; font-family: sans-serif; display: flex; justify-content: center; }
@@ -12,12 +13,13 @@
         .upub-error { color: #cc0000; font-family: monospace; padding: 1rem; border: 1px solid #cc0000; background: #fff0f0; border-radius: 4px; }
     </style>
     <link id="upub-theme" rel="stylesheet" href="">
+    <link id="hljs-theme" rel="stylesheet" href="">
 </head>
 <body>
     <div id="upub-container">Loading content...</div>
 
     <script>
-        const DEFAULT_CONFIG = { theme: "github", width: "800px" };
+        const DEFAULT_CONFIG = { theme: "github", width: "800px", hljs_theme: "github" };
 
         async function renderPage() {
             const container = document.getElementById('upub-container');
@@ -42,6 +44,9 @@
                 document.getElementById('upub-theme').href = `https://cdn.jsdelivr.net/gh/simov/markdown-themes/${theme}.css`;
                 document.documentElement.style.setProperty('--upub-width', config.width || DEFAULT_CONFIG.width);
 
+                const hljsTheme = config.hljs_theme || DEFAULT_CONFIG.hljs_theme;
+                document.getElementById('hljs-theme').href = `https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/${hljsTheme}.min.css`;
+
                 // 3. Request raw local markdown document
                 const response = await fetch(hashPath);
                 if (!response.ok) throw new Error(`HTTP Error ${response.status}: Could not locate file "${hashPath}"`);
@@ -50,6 +55,7 @@
                 
                 // 4. Structural Rendering
                 container.innerHTML = marked.parse(mdText);
+                container.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
 
                 // 5. Title Extraction: Scan content for an H1 element, fallback to path text
                 const firstHeading = container.querySelector('h1');
