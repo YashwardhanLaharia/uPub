@@ -55,7 +55,7 @@
                     const marginInset = "18pt";
                     let pageMargin = pos.startsWith("top") ? marginInset + " 0 0 0" : "0 0 " + marginInset + " 0";
 
-                    const formatStr = config.print?.page_number_format || "{page-number}";
+                    const formatStr = config.print?.page_number_format ?? "{page-number}";
                     const contentParts = [];
                     let remaining = formatStr.replace(/"/g, '\\"');
                     const tokenMap = [
