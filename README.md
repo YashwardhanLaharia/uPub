@@ -52,11 +52,18 @@ That's it. Edit a `.md` file, refresh the browser, see the change.
 | - | - | - |
 | `theme` | CSS theme from [simov/markdown-themes](https://github.com/simov/markdown-themes) | `github` |
 | `width` | Max-width of content container | `800px` |
+| `hljs_theme` | Code syntax highlighting theme from [highlight.js](https://highlightjs.org) | `github` |
 | `compiler_options` | Options passed to `marked.parse()` | `{}` |
 | `site_metadata.name` | Site name (used in page title) | — |
 | `site_metadata.description` | Site description | — |
 | `site_metadata.footer` | Footer text rendered below content | — |
 
-### Available themes
+### Available markdown themes
 
 `foghorn`, `ghostwriter`, `github`, `github-dark`, `godspeed`, `markdown`, `markdown-alt`, `markdown5`–`markdown9`, `markedapp-byword`, `new-modern`, `radar`, `screen`, `solarized-dark`, `solarized-light`, `torpedo`, `vostok`
+
+### Available code highlight themes
+
+`atom-one-dark`, `atom-one-light`, `github`, `github-dark`, `github-dark-dimmed`, `monokai`, `monokai-sublime`, `night-owl`, `nord`, `stackoverflow-dark`, `stackoverflow-light`, `tokyo-night-dark`, `vs`, `vs2015`, `xcode`
+
+A full list of available highlight.js themes can be found [here](https://github.com/highlightjs/highlight.js/tree/main/src/styles).
