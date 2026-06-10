@@ -121,7 +121,7 @@
                         printCSS += `\n    #upub-print-border { position: fixed; inset: 0; border: ${bw} ${bs} ${bc}; pointer-events: none; box-sizing: border-box; }`;
                     }
 
-                    printCSS += `\n    body { padding: 0; }\n    #upub-container { max-width: 100%; }\n}`;
+                    printCSS += `\n    body { padding: 0 !important; }\n    #upub-container { max-width: 100%; }\n}`;
 
                     let printStyle = document.getElementById('upub-print-style');
                     if (!printStyle) {
