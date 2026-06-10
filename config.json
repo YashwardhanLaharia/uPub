@@ -1,5 +1,9 @@
 {
   "theme": "screen",
   "width": "850px",
-  "hljs_theme": "github-dark"
+  "hljs_theme": "github-dark",
+  "print": {
+    "page_numbers": true,
+    "page_number_position": "bottom-right"
+  }
 }

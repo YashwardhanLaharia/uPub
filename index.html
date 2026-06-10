@@ -19,7 +19,7 @@
     <div id="upub-container">Loading content...</div>
 
     <script>
-        const DEFAULT_CONFIG = { theme: "github", width: "800px", hljs_theme: "github", compiler_options: {} };
+        const DEFAULT_CONFIG = { theme: "github", width: "800px", hljs_theme: "github", compiler_options: {}, print: { page_numbers: false, page_number_position: "bottom-right" } };
 
         async function renderPage() {
             const container = document.getElementById('upub-container');
@@ -46,6 +46,15 @@
 
                 const hljsTheme = (config.hljs_theme || DEFAULT_CONFIG.hljs_theme).replace(/[^a-zA-Z0-9_-]/g, '');
                 document.getElementById('hljs-theme').href = `https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/${hljsTheme}.min.css`;
+
+                // 2.5 Print configuration: inject @page rules for PDF output
+                if (config.print?.page_numbers) {
+                    const validPositions = ["bottom-right","bottom-center","bottom-left","top-right","top-center","top-left"];
+                    let pos = validPositions.includes(config.print?.page_number_position) ? config.print.page_number_position : "bottom-right";
+                    const printStyle = document.createElement('style');
+                    printStyle.textContent = `@media print {\n    @page { margin: 2cm; @${pos} { content: counter(page); font-size: 10pt; font-family: sans-serif; } }\n    body { padding: 0; }\n    #upub-container { max-width: 100%; }\n}`;
+                    document.head.appendChild(printStyle);
+                }
 
                 // 3. Request raw local markdown document
                 const response = await fetch(hashPath);

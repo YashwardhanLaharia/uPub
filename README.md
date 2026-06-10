@@ -54,6 +54,8 @@ That's it. Edit a `.md` file, refresh the browser, see the change.
 | `width` | Max-width of content container | `800px` |
 | `hljs_theme` | Code syntax highlighting theme from [highlight.js](https://highlightjs.org) | `github` |
 | `compiler_options` | Options passed to `marked.parse()` | `{}` |
+| `print.page_numbers` | Show page numbers when printing / saving as PDF | `false` |
+| `print.page_number_position` | Position of page number: `bottom-right`, `bottom-center`, `bottom-left`, `top-right`, `top-center`, `top-left` | `bottom-right` |
 
 ### Available markdown themes
 
