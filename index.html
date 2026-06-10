@@ -19,7 +19,7 @@
     <div id="upub-container">Loading content...</div>
 
     <script>
-        const DEFAULT_CONFIG = { theme: "github", width: "800px", hljs_theme: "github" };
+        const DEFAULT_CONFIG = { theme: "github", width: "800px", hljs_theme: "github", compiler_options: {} };
 
         async function renderPage() {
             const container = document.getElementById('upub-container');
@@ -44,7 +44,7 @@
                 document.getElementById('upub-theme').href = `https://cdn.jsdelivr.net/gh/simov/markdown-themes/${theme}.css`;
                 document.documentElement.style.setProperty('--upub-width', config.width || DEFAULT_CONFIG.width);
 
-                const hljsTheme = config.hljs_theme || DEFAULT_CONFIG.hljs_theme;
+                const hljsTheme = (config.hljs_theme || DEFAULT_CONFIG.hljs_theme).replace(/[^a-zA-Z0-9_-]/g, '');
                 document.getElementById('hljs-theme').href = `https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/${hljsTheme}.min.css`;
 
                 // 3. Request raw local markdown document
@@ -54,8 +54,10 @@
                 const mdText = await response.text();
                 
                 // 4. Structural Rendering
-                container.innerHTML = marked.parse(mdText);
-                container.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
+                container.innerHTML = marked.parse(mdText, config.compiler_options || {});
+                if (typeof hljs !== 'undefined') {
+                    container.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
+                }
 
                 // 5. Title Extraction: Scan content for an H1 element, fallback to path text
                 const firstHeading = container.querySelector('h1');
