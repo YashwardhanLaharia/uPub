@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>µPub Loading...</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        /* Essential layout properties before theme payload loads */
+        body { margin: 0; padding: 2rem; font-family: sans-serif; display: flex; justify-content: center; }
+        #upub-container { width: 100%; max-width: var(--upub-width, 800px); }
+        .upub-error { color: #cc0000; font-family: monospace; padding: 1rem; border: 1px solid #cc0000; background: #fff0f0; border-radius: 4px; }
+    </style>
+    <link id="upub-theme" rel="stylesheet" href="">
+</head>
+<body>
+    <div id="upub-container">Loading content...</div>
+
+    <script>
+        const DEFAULT_CONFIG = { theme: "github", width: "800px" };
+
+        async function renderPage() {
+            const container = document.getElementById('upub-container');
+            
+            // Extract file path from URL hash (e.g., mysite.com/#/posts/hello.md -> posts/hello.md)
+            let hashPath = window.location.hash.replace(/^#\/?/, '');
+            if (!hashPath) {
+                window.location.hash = '/index.md';
+                return;
+            }
+
+            try {
+                // 1. Pull user preferences from local config.json file
+                let config = DEFAULT_CONFIG;
+                try {
+                    const configRes = await fetch('config.json');
+                    if (configRes.ok) config = await configRes.json();
+                } catch (e) { /* Fallback silently to defaults if missing */ }
+
+                // 2. Fetch and inject selected CSS theme directly from the extension source repository
+                const theme = config.theme || DEFAULT_CONFIG.theme;
+                document.getElementById('upub-theme').href = `https://cdn.jsdelivr.net/gh/simov/markdown-themes/${theme}.css`;
+                document.documentElement.style.setProperty('--upub-width', config.width || DEFAULT_CONFIG.width);
+
+                // 3. Request raw local markdown document
+                const response = await fetch(hashPath);
+                if (!response.ok) throw new Error(`HTTP Error ${response.status}: Could not locate file "${hashPath}"`);
+                
+                const mdText = await response.text();
+                
+                // 4. Structural Rendering
+                container.innerHTML = marked.parse(mdText);
+
+                // 5. Title Extraction: Scan content for an H1 element, fallback to path text
+                const firstHeading = container.querySelector('h1');
+                document.title = firstHeading ? firstHeading.textContent : hashPath.split('/').pop();
+
+            } catch (err) {
+                container.innerHTML = `
+                    <div class="upub-error">
+                        <h3>µPub Engine Exception</h3>
+                        <p>${err.message}</p>
+                        <small>Verify your local server setup or file structural paths.</small>
+                    </div>`;
+            }
+        }
+
+        // Intercept inline document link modifications (The Link-Swap Engine)
+        document.getElementById('upub-container').addEventListener('click', (e) => {
+            const anchor = e.target.closest('a');
+            if (!anchor) return;
+
+            const targetHref = anchor.getAttribute('href');
+            
+            // Verify if destination represents a relative route to an internal markdown file
+            if (targetHref && !targetHref.startsWith('http') && !targetHref.startsWith('//') && targetHref.endsWith('.md')) {
+                e.preventDefault();
+                
+                // Determine layout scope of current folder hierarchy
+                let currentHash = window.location.hash.replace(/^#\/?/, '');
+                let currentDir = currentHash.substring(0, currentHash.lastIndexOf('/') + 1);
+                
+                // Rewrite window history hash tracking seamlessly
+                let resolvedRoute = '/' + (currentDir + targetHref).replace(/\/+/g, '/');
+                window.location.hash = resolvedRoute;
+            }
+        });
+
+        // Pipeline execution bindings
+        window.addEventListener('hashchange', renderPage);
+        window.addEventListener('DOMContentLoaded', renderPage);
+    </script>
+</body>
+</html>
