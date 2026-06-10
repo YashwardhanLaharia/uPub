@@ -1,7 +1,7 @@
 {
-  "theme": "solarized-light",
+  "theme": "ghostwriter",
   "width": "100%",
-  "hljs_theme": "github-dark",
+  "hljs_theme": "xcode",
   "print": {
     "page_numbers": true,
     "page_number_position": "bottom-center",
@@ -11,12 +11,6 @@
       "right": "24pt",
       "bottom": "24pt",
       "left": "24pt"
-    },
-    "page_borders": {
-      "enabled": true,
-      "width": "1pt",
-      "color": "#333",
-      "style": "solid"
     }
   }
 }
