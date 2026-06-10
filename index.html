@@ -98,7 +98,7 @@
                         printStyle.id = 'upub-print-style';
                         document.head.appendChild(printStyle);
                     }
-                    printStyle.textContent = `@media print {\n    @page { margin: ${pageMargin}; @${pos} { content: ${contentCSS}; font-size: ${pageNumSize}; font-family: sans-serif; } }\n    body { padding: 0; }\n    #upub-container { max-width: 100%; }\n}`;
+                    printStyle.textContent = `@media print {\n    @page { margin: ${pageMargin}; background: inherit; @${pos} { content: ${contentCSS}; font-size: ${pageNumSize}; font-family: sans-serif; background: transparent; } }\n    body { padding: 0; }\n    #upub-container { max-width: 100%; }\n}`;
                 }
 
                 // 3. Request raw local markdown document
