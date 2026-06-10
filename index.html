@@ -122,9 +122,9 @@
                     }
 
                     if (borderEnabled) {
-                        const bw = borderCfg.width || "1pt";
-                        const bc = borderCfg.color || "#333";
-                        const bs = borderCfg.style || "solid";
+                        const bw = borderCfg.width ?? "1pt";
+                        const bc = borderCfg.color ?? "#333";
+                        const bs = borderCfg.style ?? "solid";
                         printCSS += `\n    #upub-print-border { position: fixed; inset: 0; border: ${bw} ${bs} ${bc}; pointer-events: none; box-sizing: border-box; }`;
                     }
 
