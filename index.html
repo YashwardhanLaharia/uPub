@@ -57,7 +57,12 @@
                     let pos = validPositions.includes(config.print?.page_number_position) ? config.print.page_number_position : "bottom-right";
                     const pageNumSize = "10pt";
                     const marginInset = "18pt";
-                    let pageMargin = pos.startsWith("top") ? marginInset + " 0 0 0" : "0 0 " + marginInset + " 0";
+                    const mParts = ["0", "0", "0", "0"];
+                    if (pos.startsWith("top")) mParts[0] = marginInset;
+                    if (pos.startsWith("bottom")) mParts[2] = marginInset;
+                    if (pos.endsWith("-right")) mParts[1] = marginInset;
+                    if (pos.endsWith("-left")) mParts[3] = marginInset;
+                    const pageMargin = mParts.join(" ");
 
                     const formatStr = config.print?.page_number_format ?? "{page-number}";
                     const contentParts = [];
