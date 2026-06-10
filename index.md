@@ -1,19 +1,30 @@
 # Welcome to My Site
 
-This is a test homepage for your static site generator.
+This is a test homepage for a static site.
 
 ## Features Tested
 
-- Basic text formatting
-- Headings
-- Lists
-- Links
+1. Markdown rendering
+2. Code syntax `highlighting`
+3. [x] Theme application
+4. [ ] Etc etc
 
-### Bullet List
+### Code Blocks
 
-- Item one
-- Item two
-- Item three
+Sample JS code block:
+
+```JS
+function hello() {
+    console.log("Hello, World!");
+}
+```
+
+Sample Python code block:
+
+```python
+def greet(name):
+    return f"Hello, {name}!"
+```
 
 #### Ordered List
 
@@ -23,6 +34,7 @@ This is a test homepage for your static site generator.
 
 ##### Posts
 
-1. [My First Blog Post](blog-first-post.md)
-2. [About This Site](about.md)
-3. [Contact](contact.md)
+1. [README](README.md)
+2. [My First Blog Post](blog-first-post.md)
+3. [About This Site](about.md)
+4. [Contact](contact.md)
