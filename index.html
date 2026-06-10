@@ -146,9 +146,9 @@
                         borderEl.id = 'upub-print-border';
                         document.body.appendChild(borderEl);
                     }
-                    const bw = borderCfg.width || "1pt";
-                    const bc = borderCfg.color || "#333";
-                    const bs = borderCfg.style || "solid";
+                    const bw = borderCfg.width ?? "1pt";
+                    const bc = borderCfg.color ?? "#333";
+                    const bs = borderCfg.style ?? "solid";
                     borderEl.style.cssText = `position: fixed; inset: 0; border: ${bw} ${bs} ${bc}; pointer-events: none; box-sizing: border-box; z-index: 9999;`;
 
                     const marginTop = config.print?.margin?.top ?? "0";
