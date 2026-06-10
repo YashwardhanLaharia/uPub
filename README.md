@@ -54,9 +54,6 @@ That's it. Edit a `.md` file, refresh the browser, see the change.
 | `width` | Max-width of content container | `800px` |
 | `hljs_theme` | Code syntax highlighting theme from [highlight.js](https://highlightjs.org) | `github` |
 | `compiler_options` | Options passed to `marked.parse()` | `{}` |
-| `site_metadata.name` | Site name (used in page title) | — |
-| `site_metadata.description` | Site description | — |
-| `site_metadata.footer` | Footer text rendered below content | — |
 
 ### Available markdown themes
 
