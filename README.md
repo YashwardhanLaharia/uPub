@@ -54,6 +54,12 @@ That's it. Edit a `.md` file, refresh the browser, see the change.
 | `width` | Max-width of content container | `800px` |
 | `hljs_theme` | Code syntax highlighting theme from [highlight.js](https://highlightjs.org) | `github` |
 | `compiler_options` | Options passed to `marked.parse()` | `{}` |
+| `print.page_numbers` | Show page numbers when printing / saving as PDF | `false` |
+| `print.page_number_position` | Position of page number: `bottom-right`, `bottom-center`, `bottom-left`, `top-right`, `top-center`, `top-left` | `bottom-right` |
+| `print.page_number_format` | Format string for page number. Use `{page-number}` and `{total-pages}` as placeholders | `{page-number}` |
+| `print.margin` | Reserved margin space for the page number header/footer area | `18pt` |
+
+> **Note:** Page numbering uses CSS Paged Media (`@page` margin boxes), which is supported in Chromium-based browsers (Chrome, Edge) but not in Firefox. Firefox users can use the built-in "Headers & footers" option in the print dialog instead.
 
 ### Available markdown themes
 

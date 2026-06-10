@@ -19,7 +19,7 @@
     <div id="upub-container">Loading content...</div>
 
     <script>
-        const DEFAULT_CONFIG = { theme: "github", width: "800px", hljs_theme: "github", compiler_options: {} };
+        const DEFAULT_CONFIG = { theme: "github", width: "800px", hljs_theme: "github", compiler_options: {}, print: { page_numbers: false, page_number_position: "bottom-right", page_number_format: "{page-number}" } };
 
         async function renderPage() {
             const container = document.getElementById('upub-container');
@@ -34,10 +34,15 @@
             try {
                 // 1. Pull user preferences from local config.json file
                 let config = DEFAULT_CONFIG;
+                let configLoaded = false;
                 try {
                     const configRes = await fetch('config.json');
-                    if (configRes.ok) config = await configRes.json();
+                    if (configRes.ok) { config = await configRes.json(); configLoaded = true; }
                 } catch (e) { /* Fallback silently to defaults if missing */ }
+
+                if (configLoaded && config.print && typeof config.print === 'object' && !config.print.page_numbers) {
+                    console.warn('µPub: print.* config keys set but print.page_numbers is not true — page numbers will not appear');
+                }
 
                 // 2. Fetch and inject selected CSS theme directly from the extension source repository
                 const theme = config.theme || DEFAULT_CONFIG.theme;
@@ -46,6 +51,55 @@
 
                 const hljsTheme = (config.hljs_theme || DEFAULT_CONFIG.hljs_theme).replace(/[^a-zA-Z0-9_-]/g, '');
                 document.getElementById('hljs-theme').href = `https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/${hljsTheme}.min.css`;
+
+                // 2.5 Print configuration: inject @page rules for PDF output
+                if (config.print?.page_numbers) {
+                    const validPositions = ["bottom-right","bottom-center","bottom-left","top-right","top-center","top-left"];
+                    let pos = validPositions.includes(config.print?.page_number_position) ? config.print.page_number_position : "bottom-right";
+                    const pageNumSize = "10pt";
+                    const marginInset = config.print?.margin ?? "18pt";
+                    const mParts = ["0", "0", "0", "0"];
+                    if (pos.startsWith("top")) mParts[0] = marginInset;
+                    if (pos.startsWith("bottom")) mParts[2] = marginInset;
+                    if (pos.endsWith("-right")) mParts[1] = marginInset;
+                    if (pos.endsWith("-left")) mParts[3] = marginInset;
+                    const pageMargin = mParts.join(" ");
+
+                    const formatStr = config.print?.page_number_format ?? "{page-number}";
+                    const contentParts = [];
+                    let remaining = formatStr;
+                    const tokenMap = [
+                        ["{page-number}", "counter(page)"],
+                        ["{total-pages}", "counter(pages)"]
+                    ];
+                    while (remaining.length > 0) {
+                        let earliest = { pos: -1, token: "", replacement: "", len: 0 };
+                        for (const [token, replacement] of tokenMap) {
+                            const idx = remaining.indexOf(token);
+                            if (idx !== -1 && (earliest.pos === -1 || idx < earliest.pos)) {
+                                earliest = { pos: idx, token, replacement, len: token.length };
+                            }
+                        }
+                        if (earliest.pos === -1) {
+                            contentParts.push(JSON.stringify(remaining));
+                            break;
+                        }
+                        if (earliest.pos > 0) {
+                            contentParts.push(JSON.stringify(remaining.substring(0, earliest.pos)));
+                        }
+                        contentParts.push(earliest.replacement);
+                        remaining = remaining.substring(earliest.pos + earliest.len);
+                    }
+                    const contentCSS = contentParts.join(" ");
+
+                    let printStyle = document.getElementById('upub-print-style');
+                    if (!printStyle) {
+                        printStyle = document.createElement('style');
+                        printStyle.id = 'upub-print-style';
+                        document.head.appendChild(printStyle);
+                    }
+                    printStyle.textContent = `@media print {\n    @page { margin: ${pageMargin}; background: inherit; @${pos} { content: ${contentCSS}; font-size: ${pageNumSize}; font-family: sans-serif; background: transparent; } }\n    body { padding: 0; }\n    #upub-container { max-width: 100%; }\n}`;
+                }
 
                 // 3. Request raw local markdown document
                 const response = await fetch(hashPath);
