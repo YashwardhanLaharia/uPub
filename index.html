@@ -40,10 +40,17 @@
                     if (configRes.ok) { config = await configRes.json(); configLoaded = true; }
                 } catch (e) { /* Fallback silently to defaults if missing */ }
 
-                // Normalize print.margin: legacy string -> uniform object for backward compat
+                // Normalize print.margin: legacy string -> per-position object for backward compat
                 if (config.print && typeof config.print.margin === 'string') {
                     const v = config.print.margin;
-                    config.print.margin = { top: v, right: v, bottom: v, left: v };
+                    const validPositions = ["bottom-right","bottom-center","bottom-left","top-right","top-center","top-left"];
+                    const pos = validPositions.includes(config.print?.page_number_position) ? config.print.page_number_position : "bottom-right";
+                    const marginObj = { top: "0", right: "0", bottom: "0", left: "0" };
+                    if (pos.startsWith("top")) marginObj.top = v;
+                    if (pos.startsWith("bottom")) marginObj.bottom = v;
+                    if (pos.endsWith("-right")) marginObj.right = v;
+                    if (pos.endsWith("-left")) marginObj.left = v;
+                    config.print.margin = marginObj;
                 }
 
                 if (configLoaded && config.print && typeof config.print === 'object') {
