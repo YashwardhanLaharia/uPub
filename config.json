@@ -6,6 +6,17 @@
     "page_numbers": true,
     "page_number_position": "bottom-center",
     "page_number_format": "{page-number} of {total-pages}",
-    "margin": "24pt"
+    "margin": {
+      "top": "24pt",
+      "right": "24pt",
+      "bottom": "24pt",
+      "left": "24pt"
+    },
+    "page_borders": {
+      "enabled": true,
+      "width": "1pt",
+      "color": "#333",
+      "style": "solid"
+    }
   }
 }

@@ -57,9 +57,12 @@ That's it. Edit a `.md` file, refresh the browser, see the change.
 | `print.page_numbers` | Show page numbers when printing / saving as PDF | `false` |
 | `print.page_number_position` | Position of page number: `bottom-right`, `bottom-center`, `bottom-left`, `top-right`, `top-center`, `top-left` | `bottom-right` |
 | `print.page_number_format` | Format string for page number. Use `{page-number}` and `{total-pages}` as placeholders | `{page-number}` |
-| `print.margin` | Reserved margin space for the page number header/footer area | `18pt` |
+| `print.margin` | Object: `{ top, right, bottom, left }` — page margins for print and on-screen padding when page borders are enabled | (not set) |
+| `print.page_borders` | Object: `{ enabled, width, color, style }` — draw a repeating border on each printed page. Uses `position: fixed` which repeats on every page in Chromium browsers. | (not set) |
 
 > **Note:** Page numbering uses CSS Paged Media (`@page` margin boxes), which is supported in Chromium-based browsers (Chrome, Edge) but not in Firefox. Firefox users can use the built-in "Headers & footers" option in the print dialog instead.
+>
+> **Note:** Page borders use `position: fixed` which repeats on each printed page. This works in both Chromium and Firefox, unlike page numbering.
 
 ### Available markdown themes
 

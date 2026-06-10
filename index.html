@@ -40,8 +40,10 @@
                     if (configRes.ok) { config = await configRes.json(); configLoaded = true; }
                 } catch (e) { /* Fallback silently to defaults if missing */ }
 
-                if (configLoaded && config.print && typeof config.print === 'object' && !config.print.page_numbers) {
-                    console.warn('µPub: print.* config keys set but print.page_numbers is not true — page numbers will not appear');
+                if (configLoaded && config.print && typeof config.print === 'object') {
+                    if (!config.print.page_numbers && !config.print.page_borders?.enabled) {
+                        console.warn('µPub: print.* config keys set but neither print.page_numbers nor print.page_borders.enabled is true — no print features will activate');
+                    }
                 }
 
                 // 2. Fetch and inject selected CSS theme directly from the extension source repository
@@ -53,44 +55,67 @@
                 document.getElementById('hljs-theme').href = `https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/${hljsTheme}.min.css`;
 
                 // 2.5 Print configuration: inject @page rules for PDF output
-                if (config.print?.page_numbers) {
-                    const validPositions = ["bottom-right","bottom-center","bottom-left","top-right","top-center","top-left"];
-                    let pos = validPositions.includes(config.print?.page_number_position) ? config.print.page_number_position : "bottom-right";
-                    const pageNumSize = "10pt";
-                    const marginInset = config.print?.margin ?? "18pt";
-                    const mParts = ["0", "0", "0", "0"];
-                    if (pos.startsWith("top")) mParts[0] = marginInset;
-                    if (pos.startsWith("bottom")) mParts[2] = marginInset;
-                    if (pos.endsWith("-right")) mParts[1] = marginInset;
-                    if (pos.endsWith("-left")) mParts[3] = marginInset;
-                    const pageMargin = mParts.join(" ");
+                const borderCfg = config.print?.page_borders;
+                const borderEnabled = borderCfg?.enabled;
+                const pageNumsEnabled = config.print?.page_numbers;
 
-                    const formatStr = config.print?.page_number_format ?? "{page-number}";
-                    const contentParts = [];
-                    let remaining = formatStr;
-                    const tokenMap = [
-                        ["{page-number}", "counter(page)"],
-                        ["{total-pages}", "counter(pages)"]
-                    ];
-                    while (remaining.length > 0) {
-                        let earliest = { pos: -1, token: "", replacement: "", len: 0 };
-                        for (const [token, replacement] of tokenMap) {
-                            const idx = remaining.indexOf(token);
-                            if (idx !== -1 && (earliest.pos === -1 || idx < earliest.pos)) {
-                                earliest = { pos: idx, token, replacement, len: token.length };
+                if (pageNumsEnabled || borderEnabled) {
+                    let printCSS = `@media print {`;
+
+                    if (pageNumsEnabled) {
+                        const validPositions = ["bottom-right","bottom-center","bottom-left","top-right","top-center","top-left"];
+                        let pos = validPositions.includes(config.print?.page_number_position) ? config.print.page_number_position : "bottom-right";
+                        const pageNumSize = "10pt";
+                        const marginTop = config.print?.margin?.top ?? "0";
+                        const marginRight = config.print?.margin?.right ?? "0";
+                        const marginBottom = config.print?.margin?.bottom ?? "0";
+                        const marginLeft = config.print?.margin?.left ?? "0";
+                        const pageMargin = `${marginTop} ${marginRight} ${marginBottom} ${marginLeft}`;
+
+                        const formatStr = config.print?.page_number_format ?? "{page-number}";
+                        const contentParts = [];
+                        let remaining = formatStr;
+                        const tokenMap = [
+                            ["{page-number}", "counter(page)"],
+                            ["{total-pages}", "counter(pages)"]
+                        ];
+                        while (remaining.length > 0) {
+                            let earliest = { pos: -1, token: "", replacement: "", len: 0 };
+                            for (const [token, replacement] of tokenMap) {
+                                const idx = remaining.indexOf(token);
+                                if (idx !== -1 && (earliest.pos === -1 || idx < earliest.pos)) {
+                                    earliest = { pos: idx, token, replacement, len: token.length };
+                                }
                             }
+                            if (earliest.pos === -1) {
+                                contentParts.push(JSON.stringify(remaining));
+                                break;
+                            }
+                            if (earliest.pos > 0) {
+                                contentParts.push(JSON.stringify(remaining.substring(0, earliest.pos)));
+                            }
+                            contentParts.push(earliest.replacement);
+                            remaining = remaining.substring(earliest.pos + earliest.len);
                         }
-                        if (earliest.pos === -1) {
-                            contentParts.push(JSON.stringify(remaining));
-                            break;
-                        }
-                        if (earliest.pos > 0) {
-                            contentParts.push(JSON.stringify(remaining.substring(0, earliest.pos)));
-                        }
-                        contentParts.push(earliest.replacement);
-                        remaining = remaining.substring(earliest.pos + earliest.len);
+                        const contentCSS = contentParts.join(" ");
+
+                        printCSS += `\n    @page { margin: ${pageMargin}; background: inherit; @${pos} { content: ${contentCSS}; font-size: ${pageNumSize}; font-family: sans-serif; background: transparent; } }`;
+                    } else {
+                        const marginTop = config.print?.margin?.top ?? "0";
+                        const marginRight = config.print?.margin?.right ?? "0";
+                        const marginBottom = config.print?.margin?.bottom ?? "0";
+                        const marginLeft = config.print?.margin?.left ?? "0";
+                        printCSS += `\n    @page { margin: ${marginTop} ${marginRight} ${marginBottom} ${marginLeft}; background: inherit; }`;
                     }
-                    const contentCSS = contentParts.join(" ");
+
+                    if (borderEnabled) {
+                        const bw = borderCfg.width || "1pt";
+                        const bc = borderCfg.color || "#333";
+                        const bs = borderCfg.style || "solid";
+                        printCSS += `\n    #upub-print-border { position: fixed; inset: 0; border: ${bw} ${bs} ${bc}; pointer-events: none; box-sizing: border-box; }`;
+                    }
+
+                    printCSS += `\n    body { padding: 0; }\n    #upub-container { max-width: 100%; }\n}`;
 
                     let printStyle = document.getElementById('upub-print-style');
                     if (!printStyle) {
@@ -98,7 +123,30 @@
                         printStyle.id = 'upub-print-style';
                         document.head.appendChild(printStyle);
                     }
-                    printStyle.textContent = `@media print {\n    @page { margin: ${pageMargin}; background: inherit; @${pos} { content: ${contentCSS}; font-size: ${pageNumSize}; font-family: sans-serif; background: transparent; } }\n    body { padding: 0; }\n    #upub-container { max-width: 100%; }\n}`;
+                    printStyle.textContent = printCSS;
+                }
+
+                if (borderEnabled) {
+                    let borderEl = document.getElementById('upub-print-border');
+                    if (!borderEl) {
+                        borderEl = document.createElement('div');
+                        borderEl.id = 'upub-print-border';
+                        document.body.appendChild(borderEl);
+                    }
+                    const bw = borderCfg.width || "1pt";
+                    const bc = borderCfg.color || "#333";
+                    const bs = borderCfg.style || "solid";
+                    borderEl.style.cssText = `position: fixed; inset: 0; border: ${bw} ${bs} ${bc}; pointer-events: none; box-sizing: border-box; z-index: 9999;`;
+
+                    const marginTop = config.print?.margin?.top ?? "0";
+                    const marginRight = config.print?.margin?.right ?? "0";
+                    const marginBottom = config.print?.margin?.bottom ?? "0";
+                    const marginLeft = config.print?.margin?.left ?? "0";
+                    document.body.style.padding = `${marginTop} ${marginRight} ${marginBottom} ${marginLeft}`;
+                } else {
+                    const borderEl = document.getElementById('upub-print-border');
+                    if (borderEl) borderEl.remove();
+                    document.body.style.padding = "";
                 }
 
                 // 3. Request raw local markdown document
