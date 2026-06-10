@@ -67,7 +67,7 @@
 
                     const formatStr = config.print?.page_number_format ?? "{page-number}";
                     const contentParts = [];
-                    let remaining = formatStr.replace(/\\/g, '\\\\').replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/"/g, '\\"');
+                    let remaining = formatStr;
                     const tokenMap = [
                         ["{page-number}", "counter(page)"],
                         ["{total-pages}", "counter(pages)"]
@@ -81,11 +81,11 @@
                             }
                         }
                         if (earliest.pos === -1) {
-                            contentParts.push('"' + remaining + '"');
+                            contentParts.push(JSON.stringify(remaining));
                             break;
                         }
                         if (earliest.pos > 0) {
-                            contentParts.push('"' + remaining.substring(0, earliest.pos) + '"');
+                            contentParts.push(JSON.stringify(remaining.substring(0, earliest.pos)));
                         }
                         contentParts.push(earliest.replacement);
                         remaining = remaining.substring(earliest.pos + earliest.len);
