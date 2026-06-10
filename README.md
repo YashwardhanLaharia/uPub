@@ -58,6 +58,8 @@ That's it. Edit a `.md` file, refresh the browser, see the change.
 | `print.page_number_position` | Position of page number: `bottom-right`, `bottom-center`, `bottom-left`, `top-right`, `top-center`, `top-left` | `bottom-right` |
 | `print.page_number_format` | Format string for page number. Use `{page-number}` and `{total-pages}` as placeholders | `{page-number}` |
 
+> **Note:** Page numbering uses CSS Paged Media (`@page` margin boxes), which is supported in Chromium-based browsers (Chrome, Edge) but not in Firefox. Firefox users can use the built-in "Headers & footers" option in the print dialog instead.
+
 ### Available markdown themes
 
 `foghorn`, `ghostwriter`, `github`, `github-dark`, `godspeed`, `markdown`, `markdown-alt`, `markdown5`–`markdown9`, `markedapp-byword`, `new-modern`, `radar`, `screen`, `solarized-dark`, `solarized-light`, `torpedo`, `vostok`
