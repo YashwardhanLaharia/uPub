@@ -52,7 +52,7 @@
                     const validPositions = ["bottom-right","bottom-center","bottom-left","top-right","top-center","top-left"];
                     let pos = validPositions.includes(config.print?.page_number_position) ? config.print.page_number_position : "bottom-right";
                     const printStyle = document.createElement('style');
-                    printStyle.textContent = `@media print {\n    @page { margin: 2cm; @${pos} { content: counter(page); font-size: 10pt; font-family: sans-serif; } }\n    body { padding: 0; }\n    #upub-container { max-width: 100%; }\n}`;
+                    printStyle.textContent = `@media print {\n    @page { margin: 0; @${pos} { content: counter(page); font-size: 10pt; font-family: sans-serif; } }\n    body { padding: 0; }\n    #upub-container { max-width: 100%; padding-bottom: 20pt; }\n}`;
                     document.head.appendChild(printStyle);
                 }
 
