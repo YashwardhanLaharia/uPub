@@ -34,12 +34,13 @@
             try {
                 // 1. Pull user preferences from local config.json file
                 let config = DEFAULT_CONFIG;
+                let configLoaded = false;
                 try {
                     const configRes = await fetch('config.json');
-                    if (configRes.ok) config = await configRes.json();
+                    if (configRes.ok) { config = await configRes.json(); configLoaded = true; }
                 } catch (e) { /* Fallback silently to defaults if missing */ }
 
-                if (config.print && typeof config.print === 'object' && !config.print.page_numbers) {
+                if (configLoaded && config.print && typeof config.print === 'object' && !config.print.page_numbers) {
                     console.warn('µPub: print.* config keys set but print.page_numbers is not true — page numbers will not appear');
                 }
 
