@@ -39,6 +39,10 @@
                     if (configRes.ok) config = await configRes.json();
                 } catch (e) { /* Fallback silently to defaults if missing */ }
 
+                if (config.print && typeof config.print === 'object' && !config.print.page_numbers) {
+                    console.warn('µPub: print.* config keys set but print.page_numbers is not true — page numbers will not appear');
+                }
+
                 // 2. Fetch and inject selected CSS theme directly from the extension source repository
                 const theme = config.theme || DEFAULT_CONFIG.theme;
                 document.getElementById('upub-theme').href = `https://cdn.jsdelivr.net/gh/simov/markdown-themes/${theme}.css`;
