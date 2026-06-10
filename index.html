@@ -40,6 +40,12 @@
                     if (configRes.ok) { config = await configRes.json(); configLoaded = true; }
                 } catch (e) { /* Fallback silently to defaults if missing */ }
 
+                // Normalize print.margin: legacy string -> uniform object for backward compat
+                if (config.print && typeof config.print.margin === 'string') {
+                    const v = config.print.margin;
+                    config.print.margin = { top: v, right: v, bottom: v, left: v };
+                }
+
                 if (configLoaded && config.print && typeof config.print === 'object') {
                     if (!config.print.page_numbers && !config.print.page_borders?.enabled) {
                         console.warn('µPub: print.* config keys set but neither print.page_numbers nor print.page_borders.enabled is true — no print features will activate');
