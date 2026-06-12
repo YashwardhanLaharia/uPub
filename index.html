@@ -188,6 +188,16 @@
             }
         }
 
+        function normalizePath(path) {
+            const parts = path.split('/');
+            const result = [];
+            for (const part of parts) {
+                if (part === '..') result.pop();
+                else if (part !== '.' && part !== '') result.push(part);
+            }
+            return result.join('/');
+        }
+
         // Intercept inline document link modifications (The Link-Swap Engine)
         document.getElementById('upub-container').addEventListener('click', (e) => {
             const anchor = e.target.closest('a');
@@ -204,7 +214,8 @@
                 let currentDir = currentHash.substring(0, currentHash.lastIndexOf('/') + 1);
                 
                 // Rewrite window history hash tracking seamlessly
-                let resolvedRoute = '/' + (currentDir + targetHref).replace(/\/+/g, '/');
+                let collapsed = (currentDir + targetHref).replace(/\/+/g, '/');
+                let resolvedRoute = '/' + normalizePath(collapsed);
                 window.location.hash = resolvedRoute;
             }
         });
