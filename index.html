@@ -27,8 +27,8 @@
             // Extract file path from URL hash (e.g., mysite.com/#/posts/hello.md -> posts/hello.md)
             let hashPath = window.location.hash.replace(/^#\/?/, '');
             if (!hashPath) {
-                window.location.hash = '/index.md';
-                return;
+                history.replaceState(null, '', '#/index.md');
+                hashPath = 'index.md';
             }
 
             try {
@@ -60,7 +60,7 @@
                 }
 
                 // 2. Fetch and inject selected CSS theme directly from the extension source repository
-                const theme = config.theme || DEFAULT_CONFIG.theme;
+                const theme = (config.theme || DEFAULT_CONFIG.theme).replace(/[^a-zA-Z0-9_-]/g, '');
                 document.getElementById('upub-theme').href = `https://cdn.jsdelivr.net/gh/simov/markdown-themes/${theme}.css`;
                 document.documentElement.style.setProperty('--upub-width', config.width || DEFAULT_CONFIG.width);
 
