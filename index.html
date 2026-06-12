@@ -36,7 +36,7 @@
                 let config = DEFAULT_CONFIG;
                 let configLoaded = false;
                 try {
-                    const configRes = await fetch('config.json');
+                    const configRes = await fetch('config.json', { cache: 'no-cache' });
                     if (configRes.ok) { config = await configRes.json(); configLoaded = true; }
                 } catch (e) { /* Fallback silently to defaults if missing */ }
 
